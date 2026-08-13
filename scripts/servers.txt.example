@@ -1,0 +1,12 @@
+# Daftar IP server TARGET untuk deploy Promtail agent (Docker)
+# Deploy dari SERVER PUSAT (tempat Loki berjalan)
+#
+# Cara pakai:
+#   ./deploy-agent.sh --bulk servers.txt
+#
+# Contoh:
+10.0.1.10
+10.0.1.11
+10.0.1.12
+10.0.1.13
+# 10.0.2.100

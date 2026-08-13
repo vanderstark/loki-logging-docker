@@ -1,0 +1,80 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "📊 Loki Centralized Logs (170 Server)",
+    "tags": ["loki", "logs", "centralized"],
+    "uid": "loki-logs-170server",
+    "timezone": "browser",
+    "schemaVersion": 39,
+    "version": 1,
+    "refresh": "5s",
+    "panels": [
+      {
+        "id": 1,
+        "type": "stat",
+        "title": "Total Log Diterima (5m terakhir)",
+        "gridPos": { "x": 0, "y": 0, "w": 4, "h": 5 },
+        "targets": [
+          {
+            "datasource": { "type": "loki", "uid": "loki" },
+            "expr": "count_over_time({job=\"varlogs\"}[5m])"
+          }
+        ],
+        "options": { "reduceOptions": { "fields": "", "values": false }, "ornull": false }
+      },
+      {
+        "id": 2,
+        "type": "logs",
+        "title": "📝 Logs Terbaru",
+        "gridPos": { "x": 4, "y": 0, "w": 20, "h": 12 },
+        "targets": [
+          {
+            "datasource": { "type": "loki", "uid": "loki" },
+            "expr": "{job=\"varlogs\"} |~ \"\"",
+            "maxLines": 100,
+            "sortOrder": "Descending"
+          }
+        ],
+        "options": { "showTime": true, "dedupStrategy": "none" },
+        "fieldConfig": {
+          "defaults": {
+            "custom": { "displayMode": "color" },
+            "links": [
+              { "datasource": "Loki", "expression": ".*" }
+            ]
+          }
+        }
+      },
+      {
+        "id": 3,
+        "type": "table",
+        "title": "📈 Error per Server (5m)",
+        "gridPos": { "x": 0, "y": 6, "w": 8, "h": 11 },
+        "targets": [
+          {
+            "datasource": { "type": "loki", "uid": "loki" },
+            "expr": "count_over_time({job=\"varlogs\"} |= \"error\"[5m]) by (host)",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": { "defaults": { "custom": {}, "mappings": [] } }
+      }
+    ],
+    "templating": {
+      "list": [
+        {
+          "name": "host",
+          "type": "query",
+          "datasource": "Loki",
+          "refresh": 1,
+          "query": "label_values({job=\"varlogs\"}, host)",
+          "includeAll": true,
+          "multi": true
+        }
+      ]
+    }
+  },
+  "overwrite": true,
+  "folderId": 0,
+  "message": "Initial dashboard — Loki Centralized Logs for 170 servers"
+}
